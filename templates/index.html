@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Upload a resume PDF and extract structured data into a downloadable CSV file." />
+    <title>Resume Parser – PDF to CSV</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+    <!-- Animated background orbs -->
+    <div class="bg-effects">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="header__icon">📄</div>
+            <h1>Resume Parser</h1>
+            <p>Upload a PDF resume to extract structured data into CSV</p>
+        </header>
+
+        <!-- Upload Card -->
+        <div class="glass-card">
+            <div class="upload-zone" id="uploadZone">
+                <span class="upload-zone__icon">☁️</span>
+                <p class="upload-zone__text">Drag &amp; drop your resume PDF here</p>
+                <p class="upload-zone__subtext">or <span>browse files</span></p>
+            </div>
+
+            <input type="file" id="fileInput" accept=".pdf" />
+
+            <div class="file-info" id="fileInfo">
+                <span class="file-info__icon">📎</span>
+                <span class="file-info__name" id="fileName"></span>
+                <span class="file-info__size" id="fileSize"></span>
+                <button class="file-info__remove" id="removeFile" title="Remove file">✕</button>
+            </div>
+
+            <button class="btn-parse" id="parseBtn">
+                <span class="btn-text">🔍  Parse Resume</span>
+                <span class="spinner"></span>
+            </button>
+
+            <div class="status-msg" id="statusMsg"></div>
+        </div>
+
+        <!-- Results Card -->
+        <section class="results" id="results">
+            <div class="glass-card">
+                <div class="results__header">
+                    <h2 class="results__title"><span>📊</span> Extracted Data</h2>
+                    <a class="btn-download" id="downloadBtn" href="#" download>
+                        ⬇  Download CSV
+                    </a>
+                </div>
+
+                <table class="data-table">
+                    <tbody id="dataBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section class="history-section" id="historySection">
+            <div class="glass-card">
+                <div class="results__header">
+                    <h2 class="results__title"><span>🗄️</span> Parsed History</h2>
+                    <div class="history-actions">
+                        <span class="history-count" id="historyCount"></span>
+                        <a class="btn-download btn-export" id="exportCsvBtn" href="/history/export" download>
+                            ⬇  Export All CSV
+                        </a>
+                    </div>
+                </div>
+
+                <div class="history-empty" id="historyEmpty">
+                    <p>No resumes parsed yet. Upload a PDF to get started.</p>
+                </div>
+
+                <div class="history-table-wrap" id="historyTableWrap">
+                    <table class="data-table history-table">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>File</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Contact</th>
+                                <th>Uploaded</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            Resume Parser &bull; Built with Flask &amp; SQLite
+        </footer>
+
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
